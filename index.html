@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Body Health</title>
+<meta name="description" content="Body Health: تتبع الوجبات اليومية والعناصر الغذائية">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/229790_2.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="/229790_2.jpg">
+<link rel="manifest" href="/manifest.json">
+<style>
+:root{--bg:#0A0A0A;--card:#141414;--line:#2a2a2a;--gold:#D4AF37;--mut:#9a9a9a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:#fff;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;line-height:1.6}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:21px;color:var(--gold);font-weight:700}
+.badge{font-size:10px;color:var(--gold);opacity:.6;border:1px solid rgba(212,175,55,.4);border-radius:99px;padding:1px 9px}
+#db{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 0;width:100%;max-width:640px;margin:auto}
+#dl{flex-basis:100%;text-align:center;font-weight:600}
+#db button{flex:1}
+main{flex:1;overflow:auto}
+.screen{max-width:640px;margin:auto;padding:16px;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+h2{font-size:15px;color:var(--gold);margin:18px 0 10px}
+h2:first-child{margin-top:4px}
+h3{font-size:13px;display:flex;justify-content:space-between;color:var(--mut);margin:16px 0 8px;font-weight:600}
+small,.mut{color:var(--mut);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cards .card{margin:0}
+#cards .card:last-child{grid-column:span 2}
+.big{font-size:44px;font-weight:700;color:var(--gold);line-height:1.15;margin:2px 0 8px}
+.big span,.v span{font-size:12px;color:var(--mut);font-weight:400;margin-inline-start:6px}
+.v{font-size:20px;font-weight:700;margin:2px 0 8px}
+.bar{height:6px;background:#262626;border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d1a,var(--gold));transition:width .5s}
+label{display:block;font-size:13px;color:#ccc;margin-bottom:12px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);color:#fff;border-radius:10px;padding:11px;font:inherit;margin-top:6px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{width:100%;background:var(--gold);color:#0A0A0A;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
+.btn.fb{background:var(--card);color:#fff;border:1px solid var(--gold);margin:10px 0}
+.ghost{background:none;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.ghost:hover{border-color:var(--gold)}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:99px;padding:7px 15px;font:inherit;cursor:pointer;display:grid;justify-items:center}
+.chip:active,.chip:hover{border-color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row small{display:block}
+.ic{background:none;border:0;color:var(--gold);font-size:18px;padding:8px;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:28px 12px;border:1px dashed var(--line);border-radius:14px;margin-top:10px}
+.empty .btn{margin-top:12px;width:auto;padding:10px 24px}
+.chk{display:flex;gap:8px;align-items:center}
+.chk input{width:auto;margin:0}
+summary{cursor:pointer;color:var(--gold);margin-bottom:10px}
+dialog{background:var(--card);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:18px;width:min(90vw,360px);margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{color:#fff;margin:0 0 12px;font-size:15px}
+footer{text-align:center;font-size:10px;letter-spacing:2px;color:var(--gold);opacity:.5;padding:4px;background:#0f0f0f}
+nav{display:flex;background:#0f0f0f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 2px;font:inherit;font-size:11px;display:grid;justify-items:center;cursor:pointer;transition:color .2s}
+nav button.on{color:var(--gold)}
+nav b{font-size:19px;line-height:1.3}
+#toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,10px);background:var(--gold);color:#0A0A0A;padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Body Health</h1><span class="badge">Andrew Akmal</span></header>
+<div id="db" hidden>
+  <div id="dl"></div>
+  <button class="ghost" data-a="shift" data-n="-1">السابق</button>
+  <button class="ghost" data-a="today">اليوم</button>
+  <button class="ghost" data-a="shift" data-n="1">التالي</button>
+</div>
+<main>
+  <section id="auth" class="screen">
+    <h2>مرحبًا بك في Body Health</h2>
+    <p class="mut" style="margin-bottom:14px">سجّل الدخول أو تابع كضيف. بياناتك تبقى محفوظة على جهازك.</p>
+    <form id="af" class="card">
+      <label>البريد الإلكتروني<input id="em" type="email" required autocomplete="email"></label>
+      <label>كلمة المرور (6 أحرف على الأقل)<input id="pw" type="password" minlength="6" required autocomplete="current-password"></label>
+      <button class="btn">دخول أو إنشاء حساب محلي</button>
+    </form>
+    <button class="btn fb" id="fb">المتابعة عبر Facebook (تجريبي)</button>
+    <p class="mut" style="margin-bottom:14px">وضع تجريبي محلي: الدخول يتم على هذا الجهاز فقط، والواجهة جاهزة للربط بمزوّد هوية لاحقًا.</p>
+    <button class="ghost" id="gs" style="width:100%">المتابعة كضيف</button>
+  </section>
+
+  <section id="dash" class="screen" hidden>
+    <div id="hero" class="card"></div>
+    <div id="cards" class="grid"></div>
+    <div id="dempty" class="empty" hidden>لا توجد وجبات مسجلة في هذا اليوم.<br><button class="btn" data-a="tab" data-t="add">إضافة وجبة</button></div>
+  </section>
+
+  <section id="add" class="screen" hidden>
+    <h2>إضافة سريعة</h2>
+    <div id="chips" class="chips"></div>
+    <h2>وجبة مخصصة</h2>
+    <form id="mf" class="card">
+      <label>اسم الوجبة<input id="mn" list="fl" required autocomplete="off"></label>
+      <datalist id="fl"></datalist>
+      <label>الكمية (جم)<input id="mg" type="number" min="1" step="any" required inputmode="decimal"></label>
+      <details><summary>القيم الغذائية لكل 100 جم</summary><div id="pv" class="grid"></div></details>
+      <label class="chk"><input type="checkbox" id="sv"> حفظ كعنصر مخصص للاستخدام لاحقًا</label>
+      <button class="btn">إضافة إلى هذا اليوم</button>
+    </form>
+  </section>
+
+  <section id="hist" class="screen" hidden><div id="hl"></div></section>
+
+  <section id="set" class="screen" hidden>
+    <h2>الأهداف اليومية</h2>
+    <form id="tf" class="card"><div id="tg" class="grid"></div><button class="btn">حفظ الأهداف</button></form>
+    <h2>نسخة احتياطية</h2>
+    <div class="card stack"><button class="ghost" id="ex">تصدير JSON</button><button class="ghost" id="imb">استيراد JSON</button><input id="im" type="file" accept=".json,application/json" hidden></div>
+    <h2>الحساب</h2>
+    <div class="card"><p id="who" style="margin-bottom:10px"></p><div class="stack"><button class="ghost" id="ins" hidden>تثبيت التطبيق</button><button class="ghost" id="lo">تسجيل الخروج</button><button class="ghost" id="cl">مسح كل البيانات</button></div></div>
+    <small>القيم الغذائية تقديرية وتُستخدم لأغراض التسجيل فقط.</small>
+  </section>
+</main>
+<footer>Andrew Akmal</footer>
+<nav hidden>
+  <button data-a="tab" data-t="dash"><b>◐</b>اليوم</button>
+  <button data-a="tab" data-t="add"><b>＋</b>إضافة وجبة</button>
+  <button data-a="tab" data-t="hist"><b>☰</b>السجل</button>
+  <button data-a="tab" data-t="set"><b>⚙</b>الأهداف والإعدادات</button>
+</nav>
+<dialog id="dg"><form method="dialog" id="ef"><h3>تعديل الوجبة</h3><label>الاسم<input id="en" required></label><label>الكمية (جم)<input id="eg" type="number" min="1" step="any" required></label><div class="stack"><button class="btn" style="flex:1">حفظ</button><button type="button" class="ghost" onclick="dg.close()">إلغاء</button></div></form></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),f1=n=>(Math.round(n*10)/10).toLocaleString('en');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const N=[['cal','السعرات','سعر'],['pro','البروتين','جم'],['carb','الكربوهيدرات','جم'],['fat','الدهون','جم'],['mg','المغنيسيوم','ملجم'],['fe','الحديد','ملجم'],['k','البوتاسيوم','ملجم'],['fib','الألياف','جم']];
+const T0={cal:2000,pro:100,carb:250,fat:70,mg:400,fe:14,k:3500,fib:30};
+// [الاسم، الكمية الافتراضية جم، ثم القيم لكل 100 جم بنفس ترتيب N]
+const PRE=[['بيض مسلوق',50,155,12.6,1.1,10.6,10,1.2,126,0],['جبنة قريش',100,98,11.1,3.4,4.3,8,.1,104,0],['شوفان',40,389,16.9,66.3,6.9,177,4.7,429,10.6],['فول مدمس',150,110,7.6,19.7,.4,43,1.5,268,5.4],['صدر دجاج',150,165,31,0,3.6,29,1,256,0],['أرز',150,130,2.7,28,.3,12,.2,35,.4],['تونة',100,116,25.5,0,.8,27,1.4,237,0],['زبادي',150,61,3.5,4.7,3.3,11,.1,155,0]]
+.map(([name,g,...v])=>({name,g,p:Object.fromEntries(N.map(([k],i)=>[k,v[i]]))}));
+
+let S={t:{...T0},c:[],m:{}};
+try{Object.assign(S,JSON.parse(localStorage.bh_s))}catch{}
+const save=()=>localStorage.bh_s=JSON.stringify(S);
+const key=d=>d.toLocaleDateString('en-CA');
+let day=key(new Date()),user,eid;
+const foods=()=>[...PRE,...S.c];
+const meals=d=>S.m[d]||[];
+const calc=(p,g)=>Object.fromEntries(N.map(([k])=>[k,(p[k]||0)*g/100]));
+const tot=d=>{const o=Object.fromEntries(N.map(([k])=>[k,0]));meals(d).forEach(m=>{const c=calc(m.p,m.g);N.forEach(([k])=>o[k]+=c[k])});return o};
+const find=id=>{for(const d in S.m){const m=S.m[d].find(x=>x.id===id);if(m)return m}};
+const dstr=d=>new Date(d+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)};
+
+function dash(){
+  const t=tot(day),pc=k=>S.t[k]?t[k]/S.t[k]*100:0;
+  const bar=k=>`<div class="bar"><i style="width:${Math.min(100,pc(k))}%"></i></div>`;
+  $('#hero').innerHTML=`<small>السعرات</small><div class="big">${f1(t.cal)}<span>من ${f1(S.t.cal)} سعر</span></div>${bar('cal')}<small>${Math.round(pc('cal'))}% من الهدف</small>`;
+  $('#cards').innerHTML=N.slice(1).map(([k,l,u])=>`<div class="card"><small>${l}</small><div class="v">${f1(t[k])}<span>من ${f1(S.t[k])} ${u}</span></div>${bar(k)}<small>${Math.round(pc(k))}% من الهدف</small></div>`).join('');
+  $('#dempty').hidden=meals(day).length>0;
+}
+function hist(){
+  const ds=Object.keys(S.m).filter(d=>meals(d).length).sort().reverse();
+  $('#hl').innerHTML=ds.length?ds.map(d=>`<h3><span>${dstr(d)}</span><span>${f1(tot(d).cal)} سعر</span></h3>`+meals(d).map(m=>{const c=calc(m.p,m.g);return `<div class="row card"><div><b>${esc(m.name)}</b><small>${f1(m.g)} جم، ${f1(c.cal)} سعر، بروتين ${f1(c.pro)} جم</small></div><div><button class="ic" data-a="ed" data-id="${m.id}" aria-label="تعديل">✎</button><button class="ic" data-a="del" data-id="${m.id}" aria-label="حذف">✕</button></div></div>`}).join('')).join(''):`<div class="empty">السجل فارغ. الوجبات التي تضيفها ستظهر هنا.</div>`;
+}
+function chips(){
+  $('#chips').innerHTML=foods().map((x,i)=>`<button class="chip" data-a="q" data-i="${i}">${esc(x.name)}<small>${f1(x.g)} جم</small></button>`).join('');
+  $('#fl').innerHTML=foods().map(x=>`<option value="${esc(x.name)}">`).join('');
+}
+function render(){
+  $('#dl').textContent=(day===key(new Date())?'اليوم، ':'')+dstr(day);
+  dash();hist();chips();
+}
+function fillSet(){
+  N.forEach(([k])=>$('#t_'+k).value=S.t[k]);
+  $('#who').textContent=user.type==='guest'?'الوضع الحالي: ضيف (بيانات محلية على هذا الجهاز)':'الحساب: '+user.name+(user.type==='facebook'?' (وضع تجريبي)':'');
+}
+function show(t){
+  ['dash','add','hist','set'].forEach(s=>$('#'+s).hidden=s!==t);
+  $('#auth').hidden=true;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#db').hidden=!(t==='dash'||t==='add');
+  $('main').scrollTop=0;
+}
+function boot(){
+  try{user=JSON.parse(localStorage.bh_u)}catch{user=null}
+  ['dash','add','hist','set'].forEach(s=>$('#'+s).hidden=true);
+  $('#db').hidden=true;$('#auth').hidden=!!user;$('nav').hidden=!user;
+  if(user){fillSet();render();show('dash')}
+}
+const add=(name,g,p)=>{(S.m[day]=S.m[day]||[]).push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,g,p});save();render();toast('تمت إضافة '+name)};
+
+$('#pv').innerHTML=N.map(([k,l,u])=>`<label>${l} (${u})<input id="p_${k}" type="number" min="0" step="any" inputmode="decimal"></label>`).join('');
+$('#tg').innerHTML=N.map(([k,l,u])=>`<label>${l} (${u})<input id="t_${k}" type="number" min="0" step="any" inputmode="decimal"></label>`).join('');
+
+$('#mn').oninput=e=>{const x=foods().find(x=>x.name===e.target.value);if(x){N.forEach(([k])=>$('#p_'+k).value=x.p[k]);if(!$('#mg').value)$('#mg').value=x.g}};
+$('#mf').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('#mn').value.trim(),g=+$('#mg').value;
+  if(!name||!(g>0))return;
+  const p=Object.fromEntries(N.map(([k])=>[k,Math.max(0,+$('#p_'+k).value||0)]));
+  if($('#sv').checked&&!foods().some(x=>x.name===name))S.c.push({name,g,p});
+  add(name,g,p);e.target.reset();
+};
+$('#tf').onsubmit=e=>{e.preventDefault();N.forEach(([k])=>S.t[k]=Math.max(0,+$('#t_'+k).value||T0[k]));save();render();toast('تم حفظ الأهداف')};
+$('#ef').onsubmit=()=>{const m=find(eid),g=+$('#eg').value;if(m&&g>0){m.name=$('#en').value.trim()||m.name;m.g=g;save();render()}};
+
+$('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='body-health-'+key(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#imb').onclick=()=>$('#im').click();
+$('#im').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d||typeof d.m!=='object'||typeof d.t!=='object')throw 0;
+    if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المستوردة. متابعة؟'))return;
+    S={t:{...T0,...d.t},c:Array.isArray(d.c)?d.c:[],m:d.m};save();fillSet();render();toast('تم الاستيراد');
+  }catch{toast('الملف غير صالح')}
+};
+$('#cl').onclick=()=>{if(confirm('سيتم مسح كل الوجبات والأهداف من هذا الجهاز. متابعة؟')){S={t:{...T0},c:[],m:{}};save();fillSet();render();toast('تم المسح')}};
+$('#lo').onclick=()=>{localStorage.removeItem('bh_u');boot()};
+
+// الدخول: وضع محلي تجريبي، لا يوجد خادم
+const login=u=>{localStorage.bh_u=JSON.stringify(u);boot()};
+const hs=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+$('#af').onsubmit=e=>{
+  e.preventDefault();
+  const em=$('#em').value.trim().toLowerCase(),h=hs($('#pw').value);let a={};
+  try{a=JSON.parse(localStorage.bh_a)||{}}catch{}
+  if(a[em]!==undefined&&a[em]!==h)return toast('كلمة المرور لا تطابق هذا البريد');
+  a[em]=h;localStorage.bh_a=JSON.stringify(a);login({type:'email',name:em});
+};
+$('#fb').onclick=()=>login({type:'facebook',name:'مستخدم Facebook'});
+$('#gs').onclick=()=>login({type:'guest',name:'ضيف'});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='tab')show(b.dataset.t);
+  else if(a==='shift'){const d=new Date(day+'T12:00');d.setDate(d.getDate()+(+b.dataset.n));day=key(d);render()}
+  else if(a==='today'){day=key(new Date());render()}
+  else if(a==='q'){const x=foods()[b.dataset.i];add(x.name,x.g,x.p)}
+  else if(a==='ed'){const m=find(b.dataset.id);if(m){eid=m.id;$('#en').value=m.name;$('#eg').value=m.g;$('#dg').showModal()}}
+  else if(a==='del'&&confirm('حذف هذه الوجبة؟')){for(const d in S.m){S.m[d]=S.m[d].filter(m=>m.id!==b.dataset.id);if(!S.m[d].length)delete S.m[d]}save();render()}
+});
+
+let ip;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#ins').hidden=false});
+$('#ins').onclick=()=>{if(ip){ip.prompt();ip=null;$('#ins').hidden=true}};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+boot();
+</script>
+</body>
+</html>
