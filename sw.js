@@ -1,4 +1,4 @@
-const V = 'body-health-v1';
+const V = 'body-health-v2';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/229790_2.jpg'];
 
 self.addEventListener('install', e => {
